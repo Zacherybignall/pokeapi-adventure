@@ -12,4 +12,5 @@ A command-line tool that takes a Pokémon's name and shows its strengths and wea
 
 ## Usage
 
-```dotnet rum
+to run the console app
+```dotnet run

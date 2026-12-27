@@ -7,8 +7,8 @@ namespace pokeapiadventure
      {
           static async Task Main(string[] args)
           {
-                var DEBUG = true;
-               
+               var DEBUG = true;
+
                //TODO: add dependency injection for these two 
                var http = new HttpClient { BaseAddress = new Uri("https://pokeapi.co/api/v2/") };
                var client = new PokeApiClient(http);
@@ -30,21 +30,10 @@ namespace pokeapiadventure
                     {
                          break;
                     }
-                    // to be made into class/functions to call
+
                     var pokemonapi = await client.GetPokemonByNameAsync(pokemonname);
-
-                    // will need to be a look for each , make a function on the class to list
-                    foreach (Types_of_Pokemon Types_of_Pokemon in pokemonapi.Types)
-                    {
-
-                         // Will need to handle N (but do not think it will be more then 2)
-                         var pokemontype = await client.GetTypeByPokemonNameAsync(Types_of_Pokemon.Type.Url);
-                         Console.WriteLine("Types_of_Pokemon.Type.Name " + Types_of_Pokemon.Type.Name);
-                         Console.WriteLine("pokemontype.Name " + pokemontype.Name);
-                         Console.WriteLine("pokemontype.Damage_relations for ");
-                         pokemontype.Damage_relations.Print();
-                         Console.WriteLine("\n");
-                    }
+                    Console.WriteLine("The folowing is the info for: "+pokemonname );
+                    await client.PrintTypeByPokemonNameAsync(pokemonapi.Types);
                }
           }
      }

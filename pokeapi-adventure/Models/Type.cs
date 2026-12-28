@@ -1,6 +1,11 @@
 namespace pokeapiadventure.Models;
+using System.Text.Json.Serialization;
+
 public class Type
 {
-     public string Name { get; set; }
-     public damage_relations Damage_relations { get; set; }
+     [JsonPropertyName("Name")]
+     public required string Name { get; set; }
+     
+     [JsonPropertyName("Damage_relations")]
+     public required DamageRelations DamageRelations { get; set; }
 }

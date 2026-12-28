@@ -1,7 +1,14 @@
 namespace pokeapiadventure.Models;
+using System.Text.Json.Serialization;
+
 public class Pokemon
 {
-    public string? Name { get; set; }
-    public int Height { get; set; }
-    public Types_of_Pokemon[] Types { get; set; }
+    [JsonPropertyName("Name")]
+    public required string Name { get; set; }
+    
+    [JsonPropertyName("Height")]
+    public required int Height { get; set; }
+    
+    [JsonPropertyName("Types_of_Pokemon")]
+    public required TypesOfPokemon[] Types { get; set; }
 }

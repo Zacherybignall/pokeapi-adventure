@@ -1,6 +1,11 @@
 namespace pokeapiadventure.Models;
+using System.Text.Json.Serialization;
+
 public class NamedApiResource
 {
-     public string? Name { get; set; }
-     public string? Url { get; set; }
+     [JsonPropertyName("Name")]
+     public required string Name { get; set; }
+     
+     [JsonPropertyName("Url")]
+     public required string Url { get; set; }
 }

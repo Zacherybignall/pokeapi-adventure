@@ -40,7 +40,8 @@ namespace pokeapiadventure
                     if (pokemonapi != null)
                     {
 
-                         Console.WriteLine("The folowing is the info for: " + pokemonname);
+                         Console.WriteLine();
+                         Console.WriteLine("The following is the info for: " + pokemonname);
                          await client.PrintTypeByPokemonNameAsync(pokemonapi.Types);
                     }
                }

@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using pokeapiadventure.Models;
 public class PokeApiClient
@@ -10,12 +11,31 @@ public class PokeApiClient
     }
     //TODO: error handling
     //they all need to be tasks b/c of the Async call
-    public Task<Pokemon?> GetPokemonByNameAsync(string name)
+    public async Task<Pokemon?> GetPokemonByNameAsync(string name)
     {
-        return _http.GetFromJsonAsync<Pokemon>($"pokemon/{name.ToLower()}");
+        try
+        {
+            return await _http.GetFromJsonAsync<Pokemon>($"pokemon/{name.ToLower()}");
+
+        }
+        catch (HttpRequestException ex)
+        {
+             Console.WriteLine($"Could not read the data of '{name}'");
+            if (ex.StatusCode == HttpStatusCode.NotFound)
+            {
+                Console.WriteLine($"Please check spelling");
+            }
+            else if (ex.StatusCode == HttpStatusCode.Forbidden)
+            {
+                Console.WriteLine($"Please remove any forbidden charters ");
+            }
+            return null;
+        }
     }
     public Task<pokeapiadventure.Models.Type?> GetTypeByPokemonNameAsync(string url)
     {
+        // can cheat here , since this will only run after GetPokemonByNameAsync , no need to check url
+        // TODO: Show in unit test how this fails for future items since it can not catch HttpRequestExceptions
         return _http.GetFromJsonAsync<pokeapiadventure.Models.Type>(url);
     }
     public async Task PrintTypeByPokemonNameAsync(Types_of_Pokemon[] types)
@@ -30,7 +50,7 @@ public class PokeApiClient
             var pokemontype = await GetTypeByPokemonNameAsync(Types_of_Pokemon.Type.Url);
             Console.WriteLine($"Type {index} of Pokemon: " + Types_of_Pokemon.Type.Name);
             pokemontype.Damage_relations.Print();
-            Console.WriteLine("\n");
+            Console.WriteLine();
             index++;
         }
     }

@@ -22,18 +22,27 @@ namespace pokeapiadventure
                }
                while (true)
                {
-                    Console.WriteLine("Enter pokemon name , then press enter");
+                    Console.WriteLine("Enter a pokemon name , then press enter");
 
-                    string pokemonname = Console.ReadLine();
+                    string? pokemonname = Console.ReadLine();
                     // let the user leave
                     if (pokemonname == "exit")
                     {
                          break;
                     }
+                    else if (string.IsNullOrWhiteSpace(pokemonname))
+                    {
+                         Console.WriteLine("Please type at lease one char to search");
+                         continue;
+                    }
 
                     var pokemonapi = await client.GetPokemonByNameAsync(pokemonname);
-                    Console.WriteLine("The folowing is the info for: "+pokemonname );
-                    await client.PrintTypeByPokemonNameAsync(pokemonapi.Types);
+                    if (pokemonapi != null)
+                    {
+
+                         Console.WriteLine("The folowing is the info for: " + pokemonname);
+                         await client.PrintTypeByPokemonNameAsync(pokemonapi.Types);
+                    }
                }
           }
      }

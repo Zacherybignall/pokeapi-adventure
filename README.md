@@ -12,5 +12,8 @@ A command-line tool that takes a Pokémon's name and shows its strengths and wea
 
 ## Usage
 
-to run the console app
-```dotnet run
+To run the console app from root
+```dotnet run --project pokeapi-adventure
+
+TO run Unit test from root 
+```dotnet test

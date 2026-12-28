@@ -9,6 +9,6 @@ public class Pokemon
     [JsonPropertyName("Height")]
     public required int Height { get; set; }
     
-    [JsonPropertyName("Types_of_Pokemon")]
+    [JsonPropertyName("Types")]
     public required TypesOfPokemon[] Types { get; set; }
 }

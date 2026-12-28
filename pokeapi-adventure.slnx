@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="pokeapi-adventure.Tests/pokeapi-adventure.Tests.csproj" />
+  <Project Path="pokeapi-adventure/pokeapi-adventure.csproj" />
+</Solution>

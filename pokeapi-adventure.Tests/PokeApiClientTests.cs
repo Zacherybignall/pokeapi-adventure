@@ -1,6 +1,9 @@
 ﻿using System.Net;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
+using PokeapiAdventure.Services;
 using RichardSzalay.MockHttp;
+
 
 namespace pokeapi_adventure.Tests;
 
@@ -67,14 +70,20 @@ public class PokeApiClientTests
     }
     """;
 
+    // this sets the base URL for the test not for the PokeApiClient
     private const string BaseUrl = "https://pokeapi.co/api/v2/";
 
     //used RichardSzalay.MockHttp was the easiet to set up
-    private static (PokeApiClient client, MockHttpMessageHandler mockHttp) CreateClient()
+    private static (IPokeApiClient client, MockHttpMessageHandler mockHttp) CreateClient()
     {
         var mockHttp = new MockHttpMessageHandler();
-        var http = new HttpClient(mockHttp) { BaseAddress = new Uri(BaseUrl) };
-        return (new PokeApiClient(http), mockHttp);
+        var services = new ServiceCollection();
+        // adds the client as a services
+        services.AddHttpClient<IPokeApiClient, PokeApiClient>()
+                .ConfigurePrimaryHttpMessageHandler(() => mockHttp);
+
+        var client = services.BuildServiceProvider().GetRequiredService<IPokeApiClient>();
+        return (client, mockHttp);
     }
     [Fact]
     public async Task GetPokemonByNameAsync_ReturnsPokemonName_WhenFound()
@@ -151,7 +160,7 @@ public class PokeApiClientTests
     [Fact]
     public async Task GetTypeByPokemonNameAsync_ReturnsPokemonType_WhenFound()
     {
-    
+
         var (client, mockHttp) = CreateClient();
         // This is what we return within the Client mock
         mockHttp.When($"{BaseUrl}type/13/")
@@ -174,7 +183,7 @@ public class PokeApiClientTests
         // This will faill , since the items get got back is a HttpStatusCode.Forbidden and not a Json
         // There is no catch within the methoid to check for that 
         var type = await client.GetTypeByPokemonNameAsync("https://pokeapi.co/api/v2/type/-1/");
-        
+
         Assert.NotNull(type);
         Assert.Equal(JsonSerializer.Deserialize<pokeapiadventure.Models.Type>(type13json), type);
     }

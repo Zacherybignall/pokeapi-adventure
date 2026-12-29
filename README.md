@@ -36,9 +36,33 @@ All other types not listed will do normal damage both directions
 ## Usage
 
 Run the console app from the repository root:
-```dotnet run --project pokeapi-adventure
+```dotnet run --project pokeapi-adventure```
 
 Run the unit tests from the repository root:
-```dotnet test
+```dotnet test```
 
 Note: A unit test is expected to fail. This is intentional: it demonstrates that a method is missing some of the fail-safes it needs.
+
+## Version and tools
+To build and test this app used dotnet version 
+> 10.0.405
+
+### Main adventure
+
+| Top-level package | Requested | Resolved |
+|---|---:|---:|
+| Microsoft.Extensions.DependencyInjection | 11.0.1 | 11.0.1 |
+| Microsoft.Extensions.Http | 11.0.1 | 11.0.1 |
+
+### Testing adventure
+
+| Top-level package | Requested | Resolved |
+|---|---:|---:|
+| coverlet.collector | 6.0.4 | 6.0.4 |
+| Microsoft.Extensions.DependencyInjection | 11.0.1 | 11.0.1 |
+| Microsoft.Extensions.Http | 11.0.1 | 11.0.1 |
+| Microsoft.NET.Test.Sdk | 17.14.1 | 17.14.1 |
+| NSubstitute | 6.2.0 | 6.2.0 |
+| RichardSzalay.MockHttp | 7.1.0 | 7.1.0 |
+| xunit | 2.9.3 | 2.9.3 |
+| xunit.runner.visualstudio | 3.1.4 | 3.1.4 |

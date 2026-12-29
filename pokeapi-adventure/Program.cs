@@ -1,6 +1,7 @@
 ﻿
-using System;
-using pokeapiadventure.Models;
+using Microsoft.Extensions.DependencyInjection;
+using PokeapiAdventure.Services;
+
 namespace pokeapiadventure
 {
      class Program
@@ -9,9 +10,13 @@ namespace pokeapiadventure
           {
                var DEBUG = false;
 
-               //TODO: add dependency injection for these two 
-               var http = new HttpClient { BaseAddress = new Uri("https://pokeapi.co/api/v2/") };
-               var client = new PokeApiClient(http);
+               var services = new ServiceCollection();
+
+               // adds the client as a service , handles the resouse clean up on its own.
+               services.AddHttpClient<IPokeApiClient, PokeApiClient>();
+               // service is create4d and then builds a PokeApiClient and its HttpClient
+               using var provider = services.BuildServiceProvider();
+               var client = provider.GetRequiredService<IPokeApiClient>();
 
                // have this in place to check if the API is working
                if (DEBUG)

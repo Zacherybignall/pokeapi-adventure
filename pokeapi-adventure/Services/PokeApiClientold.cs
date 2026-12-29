@@ -1,13 +1,17 @@
 using System.Net;
 using System.Net.Http.Json;
 using pokeapiadventure.Models;
-public class PokeApiClient
+namespace PokeapiAdventure.Services;
+
+public class PokeApiClient : IPokeApiClient
 {
     private readonly HttpClient _http;
 
     public PokeApiClient(HttpClient http)
     {
         _http = http;
+        // did not want to set this for the main and for the unit test so set it within the Client
+        _http.BaseAddress = new Uri("https://pokeapi.co/api/v2/");
     }
     //TODO: error handling
     //they all need to be tasks b/c of the Async call
@@ -32,11 +36,11 @@ public class PokeApiClient
             return null;
         }
     }
-    public Task<pokeapiadventure.Models.Type?> GetTypeByPokemonNameAsync(string url)
+    public async Task<pokeapiadventure.Models.Type?> GetTypeByPokemonNameAsync(string url)
     {
         // can cheat here , since this will only run after GetPokemonByNameAsync , no need to check url
         // Shown in unit test (GetTypeByPokemonNameAsync_ReturnsCheckID_WhenNotFound) how this fails for future items since it can not catch HttpRequestExceptions
-        return _http.GetFromJsonAsync<pokeapiadventure.Models.Type>(url);
+        return await _http.GetFromJsonAsync<pokeapiadventure.Models.Type>(url);
     }
     public async Task PrintTypeByPokemonNameAsync(TypesOfPokemon[] types)
     {

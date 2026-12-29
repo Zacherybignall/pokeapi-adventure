@@ -38,6 +38,10 @@ All other types not listed will do normal damage both directions
 Run the console app from the repository root:
 ```dotnet run --project pokeapi-adventure```
 
+Run the console app from the `pokeapi-adventure` folder:
+
+```cd pokeapi-adventure && dotnet run```
+
 Run the unit tests from the repository root:
 ```dotnet test```
 

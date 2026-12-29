@@ -7,7 +7,7 @@ namespace pokeapiadventure
      {
           static async Task Main(string[] args)
           {
-               var DEBUG = true;
+               var DEBUG = false;
 
                //TODO: add dependency injection for these two 
                var http = new HttpClient { BaseAddress = new Uri("https://pokeapi.co/api/v2/") };
@@ -16,7 +16,6 @@ namespace pokeapiadventure
                // have this in place to check if the API is working
                if (DEBUG)
                {
-
                     var pokemon = await client.GetPokemonByNameAsync("pikachu");
                     Console.WriteLine($"{pokemon?.Name}, height: {pokemon?.Height}");
                }

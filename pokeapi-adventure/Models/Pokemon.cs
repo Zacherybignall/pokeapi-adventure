@@ -3,12 +3,12 @@ using System.Text.Json.Serialization;
 
 public class Pokemon
 {
-    [JsonPropertyName("Name")]
+    [JsonPropertyName("name")]
     public required string Name { get; set; }
     
-    [JsonPropertyName("Height")]
+    [JsonPropertyName("height")]
     public required int Height { get; set; }
     
-    [JsonPropertyName("Types")]
+    [JsonPropertyName("types")]
     public required TypesOfPokemon[] Types { get; set; }
 }

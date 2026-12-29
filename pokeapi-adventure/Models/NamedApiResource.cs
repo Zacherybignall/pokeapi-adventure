@@ -3,9 +3,9 @@ using System.Text.Json.Serialization;
 
 public class NamedApiResource
 {
-     [JsonPropertyName("Name")]
+     [JsonPropertyName("name")]
      public required string Name { get; set; }
      
-     [JsonPropertyName("Url")]
+     [JsonPropertyName("url")]
      public required string Url { get; set; }
 }

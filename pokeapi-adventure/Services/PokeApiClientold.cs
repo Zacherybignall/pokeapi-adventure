@@ -23,11 +23,11 @@ public class PokeApiClient
             Console.WriteLine($"Could not read the data of '{name}'");
             if (ex.StatusCode == HttpStatusCode.NotFound)
             {
-                Console.WriteLine($"Please check spelling");
+                Console.WriteLine("Please check spelling");
             }
             else if (ex.StatusCode == HttpStatusCode.Forbidden)
             {
-                Console.WriteLine($"Please remove any forbidden charters ");
+                Console.WriteLine("Please remove any forbidden charters");
             }
             return null;
         }
@@ -35,7 +35,7 @@ public class PokeApiClient
     public Task<pokeapiadventure.Models.Type?> GetTypeByPokemonNameAsync(string url)
     {
         // can cheat here , since this will only run after GetPokemonByNameAsync , no need to check url
-        // TODO: Show in unit test how this fails for future items since it can not catch HttpRequestExceptions
+        // Shown in unit test (GetTypeByPokemonNameAsync_ReturnsCheckID_WhenNotFound) how this fails for future items since it can not catch HttpRequestExceptions
         return _http.GetFromJsonAsync<pokeapiadventure.Models.Type>(url);
     }
     public async Task PrintTypeByPokemonNameAsync(TypesOfPokemon[] types)
@@ -44,7 +44,6 @@ public class PokeApiClient
         foreach (TypesOfPokemon Types_of_Pokemon in types)
         {
 
-            // Will need to handle N (but do not think it will be more then 2)
             var pokemontype = await GetTypeByPokemonNameAsync(Types_of_Pokemon.Type.Url);
             // this is not head at this point , but wanted to remove the warning and does not hurt
             if (pokemontype?.DamageRelations is null)

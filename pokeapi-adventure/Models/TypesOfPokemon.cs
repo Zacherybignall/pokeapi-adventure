@@ -3,9 +3,9 @@ using System.Text.Json.Serialization;
 
 public class TypesOfPokemon
 {
-     [JsonPropertyName("Slot")]
+     [JsonPropertyName("slot")]
      public required int Slot { get; set; }
      
-     [JsonPropertyName("Type")]
+     [JsonPropertyName("type")]
      public required NamedApiResource Type { get; set; }
 }

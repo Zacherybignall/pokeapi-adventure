@@ -3,9 +3,9 @@ using System.Text.Json.Serialization;
 
 public class Type
 {
-     [JsonPropertyName("Name")]
+     [JsonPropertyName("name")]
      public required string Name { get; set; }
      
-     [JsonPropertyName("Damage_relations")]
+     [JsonPropertyName("damage_relations")]
      public required DamageRelations DamageRelations { get; set; }
 }

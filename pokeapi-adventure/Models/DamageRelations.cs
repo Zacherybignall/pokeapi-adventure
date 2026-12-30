@@ -1,4 +1,5 @@
 namespace pokeapiadventure.Models;
+
 using System.Text.Json.Serialization;
 
 public class DamageRelations
@@ -25,14 +26,14 @@ public class DamageRelations
     {
         Console.WriteLine("Strong against (Strengths)");
         PrintSection("Double damage to", DoubleDamageTo);
-        PrintSection("Half damage to", HalfDamageTo);
-        PrintSection("No damage to", NoDamageTo);
+        PrintSection("No damage from", NoDamageFrom);
+        PrintSection("Half damage from", HalfDamageFrom);
 
         Console.WriteLine();
         Console.WriteLine("Weak against (Weaknesses)");
+        PrintSection("No damage to", NoDamageTo);
+        PrintSection("Half damage to", HalfDamageTo);
         PrintSection("Double damage from", DoubleDamageFrom);
-        PrintSection("Half damage from", HalfDamageFrom);
-        PrintSection("No damage from", NoDamageFrom);
 
         Console.WriteLine();
         Console.WriteLine("All other types not listed will do normal damage both directions");

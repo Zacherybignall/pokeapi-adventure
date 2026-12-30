@@ -22,13 +22,14 @@ The following is the info for: pikachu
 Type 1 of Pokemon: electric
 Strong against (Strengths)
 Double damage to: flying, water
-Half damage to: grass, electric, dragon
-No damage to: ground
+No damage from: Nothing
+Half damage from: flying, steel, electric
 
 Weak against (Weaknesses)
+No damage to: ground
+Half damage to: grass, electric, dragon
 Double damage from: ground
-Half damage from: flying, steel, electric
-No damage from: Nothing
+
 
 All other types not listed will do normal damage both directions
 ```
